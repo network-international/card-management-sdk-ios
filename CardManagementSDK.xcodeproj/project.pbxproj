@@ -409,7 +409,7 @@
 			);
 			mainGroup = F4E7695B28EBF9E800CDC7E4;
 			packageReferences = (
-				A1B2C3D4E5F608090A0B0C03 /* XCLocalSwiftPackageReference "Vendor/NICardManagementSDKCore" */,
+				A1B2C3D4E5F608090A0B0C03 /* XCRemoteSwiftPackageReference "card-management-sdk-core" */,
 			);
 			productRefGroup = F4E7696628EBF9E800CDC7E4 /* Products */;
 			projectDirPath = "";
@@ -647,7 +647,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.2.0;
+				MARKETING_VERSION = 3.0.0;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++20";
 				PRODUCT_BUNDLE_IDENTIFIER = com.networkinternational.CardManagementSDK;
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
@@ -681,7 +681,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.2.0;
+				MARKETING_VERSION = 3.0.0;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++20";
 				PRODUCT_BUNDLE_IDENTIFIER = com.networkinternational.CardManagementSDK;
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
@@ -701,7 +701,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 2.2.0;
+				MARKETING_VERSION = 3.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.networkinternational.CardManagementSDKTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -719,7 +719,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 2.2.0;
+				MARKETING_VERSION = 3.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.networkinternational.CardManagementSDKTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -761,17 +761,21 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		A1B2C3D4E5F608090A0B0C03 /* XCLocalSwiftPackageReference "Vendor/NICardManagementSDKCore" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = Vendor/NICardManagementSDKCore;
+/* Begin XCRemoteSwiftPackageReference section */
+		A1B2C3D4E5F608090A0B0C03 /* XCRemoteSwiftPackageReference "card-management-sdk-core" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/network-international/card-management-sdk-core.git";
+			requirement = {
+				kind = exactVersion;
+				version = 0.1.1;
+			};
 		};
-/* End XCLocalSwiftPackageReference section */
+/* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		A1B2C3D4E5F608090A0B0C02 /* NICardManagementSDKCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = A1B2C3D4E5F608090A0B0C03 /* XCLocalSwiftPackageReference "Vendor/NICardManagementSDKCore" */;
+			package = A1B2C3D4E5F608090A0B0C03 /* XCRemoteSwiftPackageReference "card-management-sdk-core" */;
 			productName = NICardManagementSDKCore;
 		};
 /* End XCSwiftPackageProductDependency section */

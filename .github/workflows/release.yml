@@ -4,6 +4,9 @@ on:
   release:
     types: [published]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Build XCFramework and upload release asset
@@ -24,7 +27,10 @@ jobs:
           ./scripts/build-xcframework.sh
 
       - name: Upload XCFramework release asset
+        if: ${{ !contains(github.event.release.assets.*.name, format('NICardManagementSDK-{0}.zip', github.event.release.tag_name)) }}
         uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ github.event.release.upload_url }}
           asset_path: release/NICardManagementSDK-${{ github.event.release.tag_name }}.zip
