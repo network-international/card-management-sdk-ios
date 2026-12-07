@@ -7,6 +7,7 @@
 
 import Foundation
 import Combine
+import UIKit
 import NICardManagementSDK
 
 class SettingsProvider {

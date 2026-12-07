@@ -1,0 +1,14 @@
+{
+  "pins" : [
+    {
+      "identity" : "card-management-sdk-core",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/network-international/card-management-sdk-core.git",
+      "state" : {
+        "revision" : "9234508e402082a7f182ec2c1e17779bb07d7064",
+        "version" : "0.1.1"
+      }
+    }
+  ],
+  "version" : 2
+}

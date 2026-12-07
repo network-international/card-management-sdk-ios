@@ -5,11 +5,9 @@ Sample application illustrating the use of the Card Management SDK for iOS
 This project was configured with Xcode 15 and target iOS version 15.
 
 ## Installation
-The project uses [CocoaPods](https://cocoapods.org/) package manager to attach SDK as a dependency,
-- make sure cocoapods installed `sudo gem install cocoapods`
-- Run `$ pod install --repo-update` in project directory
+The sample uses Swift Package Manager to attach the SDK. Open `CardManagementSDKSwiftSample.xcodeproj`; Xcode resolves the SDK from the parent directory and downloads its Core dependency.
 
-Alternatively, you may consume the SDK as a binary XCFramework by downloading a release package from GitHub Releases and adding `NICardManagementSDK.xcframework` directly to your app.
+For a separate app, add `https://github.com/network-international/card-management-sdk-ios.git` as a Swift Package Manager dependency. You can also consume the SDK as a binary XCFramework by downloading a release package from GitHub Releases and adding `NICardManagementSDK.xcframework` directly to your app.
 
 ## Quick start
 After compiling and starting sample app, check `settings` Tab and provide your credintials (ask development team for `client_secret`).

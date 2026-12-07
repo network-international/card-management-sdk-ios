@@ -8,30 +8,27 @@ The current supported features are:
 4. Verify PIN: Displays a PIN pad to allow cardholder to verify PIN on their card. The PIN is end to end encrypted to securely transport this sensitive information
 
 ## Requirements
-The Network International iOS Card Management SDK requires Xcode 13 and later and works with iOS version 15 and above.
+The Network International iOS Card Management SDK requires Xcode 15 and later and works with iOS version 15 and above.
 
-This repository is the public **UI** (forms, XIBs, presenters). Programmatic card operations live in **Core** (`NICardManagementSDKCore`) — see the [Core README](https://github.com/network-international/card-management-sdk-core) / Bitbucket source docs. Core is **SPM-only** (no CocoaPods Core product); this UI package depends on public Core `0.1.1` (or a local Core checkout via `CORE_IOS_DIR` / `scripts/link-core.sh` for development).
+This repository is the public **UI** (forms, XIBs, presenters). Programmatic card operations live in **Core** (`NICardManagementSDKCore`) — see the [Core README](https://github.com/network-international/card-management-sdk-core) / Bitbucket source docs. This SDK and Core are distributed through Swift Package Manager; this UI package depends on public Core `0.1.1`.
 
 ## Installation
-Choose desired option:
-- The SDK can be added via [CocoaPods](https://cocoapods.org/)
-- Download the XCFramework release package from GitHub Releases and add it to your project manually
+### Swift Package Manager
 
-##### CocoaPods
-The steps to install it via CocoaPods:
-1.	Create a Podfile in the root directory where the .xcodeproj file resides.
-2.	Add pod 'NICardManagementSDK' to the Podfile created in the above step.
-3.	Close Xcode and run pod install command on the directory where the Podfile was created.
-4.	After performing the above step, open the .xcworkspace file that was created, to open your project.
+With Xcode 15 or later, add `https://github.com/network-international/card-management-sdk-ios.git` as a package dependency and select the desired version.
 
-##### Manual release download
+Starting with version 3.0.0, CocoaPods integration is no longer supported. Migrate to Swift Package Manager or the manual XCFramework distribution.
+
+### Manual XCFramework installation
+
 The SDK is also distributed as a binary XCFramework in GitHub Releases.
 
 1. Download `NICardManagementSDK-<version>.zip` from the release page.
-2. Unzip the archive to get `NICardManagementSDK.xcframework`.
-3. In Xcode, drag `NICardManagementSDK.xcframework` into your app target's "Frameworks, Libraries, and Embedded Content" section.
-4. Set the framework embedding option to `Embed & Sign`.
-5. Import the SDK in Swift:
+2. Download `NICardManagementSDKCore.xcframework.zip` for Core 0.1.1 from the [Core release](https://github.com/network-international/card-management-sdk-core/releases/tag/0.1.1). Verify its Swift package checksum is `8906cf095802e43cd966013df0f651d1e253b00b04ab1269d93f978488c9585a` with `swift package compute-checksum`.
+3. Unzip both archives.
+4. In Xcode, add both `NICardManagementSDK.xcframework` and `NICardManagementSDKCore.xcframework` to your app target's "Frameworks, Libraries, and Embedded Content" section.
+5. Set both framework embedding options to `Embed & Sign`.
+6. Import the SDK in Swift:
 
 > The release package includes the XCFramework with debug symbols (`.dSYM`) so symbolicated crash logs remain available.
 
@@ -39,7 +36,7 @@ The SDK is also distributed as a binary XCFramework in GitHub Releases.
 import NICardManagementSDK
 ```
 
-This distribution method works without CocoaPods and is compatible with Xcode 13+ and iOS 15+. 
+The prebuilt framework is compatible with iOS 15 and later.
 
 If you need to build the binary locally, use the included script:
 
