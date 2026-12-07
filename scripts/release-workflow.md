@@ -1,6 +1,7 @@
 # Release workflow
 
 The GitHub release workflow uses the release tag name as the XCFramework version.
+It builds with Xcode 27.
 
 To publish a new version:
 

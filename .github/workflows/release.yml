@@ -10,7 +10,7 @@ permissions:
 jobs:
   build:
     name: Build XCFramework and upload release asset
-    runs-on: macos-latest
+    runs-on: xcode-27
 
     steps:
       - name: Checkout repository
