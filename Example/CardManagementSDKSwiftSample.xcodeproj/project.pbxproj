@@ -3,10 +3,12 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 55;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A33333333333333333333333 /* NICardManagementSDK in Frameworks */ = {isa = PBXBuildFile; productRef = A22222222222222222222222 /* NICardManagementSDK */; };
+		B7E7643B9F7B43C76BD17A50 /* CardDetailsPerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC7D4D7F42A7F64E690EBFA6 /* CardDetailsPerformanceTests.swift */; };
 		BA391B442B91CFD9009BB698 /* ExperimentsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA391B432B91CFD9009BB698 /* ExperimentsViewController.swift */; };
 		BA391B462B91D0F9009BB698 /* ExperimentsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA391B452B91D0F9009BB698 /* ExperimentsViewModel.swift */; };
 		BA70A13C2B2034C200A196C9 /* TextFieldContentConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA70A13B2B2034C100A196C9 /* TextFieldContentConfiguration.swift */; };
@@ -22,7 +24,7 @@
 		BAA03C0E2B06D253007C1800 /* LogoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAA03C0D2B06D253007C1800 /* LogoView.swift */; };
 		BAA03C132B07682D007C1800 /* SettingsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAA03C122B07682D007C1800 /* SettingsProvider.swift */; };
 		BAA03C152B076968007C1800 /* CardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAA03C142B076968007C1800 /* CardViewModel.swift */; };
-		A33333333333333333333333 /* NICardManagementSDK in Frameworks */ = {isa = PBXBuildFile; productRef = A22222222222222222222222 /* NICardManagementSDK */; };
+		DE7DE8D17479E18A1235AE51 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 64D2C8148FD2790799D3E9FF /* Foundation.framework */; };
 		F4C7259B2930F73C001B28A8 /* CardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4C725972930F73C001B28A8 /* CardViewController.swift */; };
 		F4DE3B31290926F900BF4727 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = F4DE3B33290926F900BF4727 /* Localizable.strings */; };
 		F4DE3BB12913FCD900BF4727 /* NettoPro.otf in Resources */ = {isa = PBXBuildFile; fileRef = F4DE3BB02913FCD400BF4727 /* NettoPro.otf */; };
@@ -31,6 +33,16 @@
 		F4E7695128EB4CC800CDC7E4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F4E7695028EB4CC800CDC7E4 /* Assets.xcassets */; };
 		F4E7695428EB4CC800CDC7E4 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F4E7695228EB4CC800CDC7E4 /* LaunchScreen.storyboard */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AEB939AF4ACAA8C7BF1BE691 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F4E7693C28EB4CC700CDC7E4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F4E7694328EB4CC700CDC7E4;
+			remoteInfo = CardManagementSDKSwiftSample;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
 		F447E45828F9543F005A5F46 /* Embed Frameworks */ = {
@@ -46,6 +58,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0772D8EF5CEEB5092ADFAC3A /* CardManagementSDKSwiftSampleUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CardManagementSDKSwiftSampleUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		64D2C8148FD2790799D3E9FF /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		BA391B432B91CFD9009BB698 /* ExperimentsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExperimentsViewController.swift; sourceTree = "<group>"; };
 		BA391B452B91D0F9009BB698 /* ExperimentsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExperimentsViewModel.swift; sourceTree = "<group>"; };
 		BA70A13B2B2034C100A196C9 /* TextFieldContentConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldContentConfiguration.swift; sourceTree = "<group>"; };
@@ -61,6 +75,7 @@
 		BAA03C0D2B06D253007C1800 /* LogoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogoView.swift; sourceTree = "<group>"; };
 		BAA03C122B07682D007C1800 /* SettingsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsProvider.swift; sourceTree = "<group>"; };
 		BAA03C142B076968007C1800 /* CardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardViewModel.swift; sourceTree = "<group>"; };
+		EC7D4D7F42A7F64E690EBFA6 /* CardDetailsPerformanceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CardDetailsPerformanceTests.swift; sourceTree = "<group>"; };
 		F4C725972930F73C001B28A8 /* CardViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CardViewController.swift; sourceTree = "<group>"; };
 		F4DE3B32290926F900BF4727 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		F4DE3B342909271500BF4727 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -74,6 +89,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		D0A27F1EFC060CB18EF6286F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DE7DE8D17479E18A1235AE51 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F4E7694128EB4CC700CDC7E4 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -85,6 +108,30 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		825F9DB68D9E75B0F7CC887A /* CardManagementSDKSwiftSampleUITests */ = {
+			isa = PBXGroup;
+			children = (
+				EC7D4D7F42A7F64E690EBFA6 /* CardDetailsPerformanceTests.swift */,
+			);
+			path = CardManagementSDKSwiftSampleUITests;
+			sourceTree = "<group>";
+		};
+		89EF1D88DABF325D8D90521E /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				912F44941FB57C8405127E3D /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		912F44941FB57C8405127E3D /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				64D2C8148FD2790799D3E9FF /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
 		BA391B422B91CF9A009BB698 /* Experiments */ = {
 			isa = PBXGroup;
 			children = (
@@ -155,6 +202,8 @@
 			children = (
 				F4E7694628EB4CC700CDC7E4 /* CardManagementSDKSwiftSample */,
 				F4E7694528EB4CC700CDC7E4 /* Products */,
+				825F9DB68D9E75B0F7CC887A /* CardManagementSDKSwiftSampleUITests */,
+				89EF1D88DABF325D8D90521E /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -162,6 +211,7 @@
 			isa = PBXGroup;
 			children = (
 				F4E7694428EB4CC700CDC7E4 /* CardManagementSDKSwiftSample.app */,
+				0772D8EF5CEEB5092ADFAC3A /* CardManagementSDKSwiftSampleUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -190,6 +240,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		51F9C6E0F78494FFF7496C7D /* CardManagementSDKSwiftSampleUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3E4F866A7646DDC96A457826 /* Build configuration list for PBXNativeTarget "CardManagementSDKSwiftSampleUITests" */;
+			buildPhases = (
+				989CA3297EB59027D7E98F58 /* Sources */,
+				D0A27F1EFC060CB18EF6286F /* Frameworks */,
+				392DCE03D7DD057E741EAD10 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				18EC1955B49AFA7CE12CF1D4 /* PBXTargetDependency */,
+			);
+			name = CardManagementSDKSwiftSampleUITests;
+			productName = CardManagementSDKSwiftSampleUITests;
+			productReference = 0772D8EF5CEEB5092ADFAC3A /* CardManagementSDKSwiftSampleUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		F4E7694328EB4CC700CDC7E4 /* CardManagementSDKSwiftSample */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = F4E7695828EB4CC800CDC7E4 /* Build configuration list for PBXNativeTarget "CardManagementSDKSwiftSample" */;
@@ -203,10 +271,10 @@
 			);
 			dependencies = (
 			);
+			name = CardManagementSDKSwiftSample;
 			packageProductDependencies = (
 				A22222222222222222222222 /* NICardManagementSDK */,
 			);
-			name = CardManagementSDKSwiftSample;
 			productName = CardManagementSDKSwiftSample;
 			productReference = F4E7694428EB4CC700CDC7E4 /* CardManagementSDKSwiftSample.app */;
 			productType = "com.apple.product-type.application";
@@ -244,11 +312,19 @@
 			projectRoot = "";
 			targets = (
 				F4E7694328EB4CC700CDC7E4 /* CardManagementSDKSwiftSample */,
+				51F9C6E0F78494FFF7496C7D /* CardManagementSDKSwiftSampleUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		392DCE03D7DD057E741EAD10 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F4E7694228EB4CC700CDC7E4 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -264,6 +340,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		989CA3297EB59027D7E98F58 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B7E7643B9F7B43C76BD17A50 /* CardDetailsPerformanceTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F4E7694028EB4CC700CDC7E4 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -290,6 +374,15 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		18EC1955B49AFA7CE12CF1D4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = CardManagementSDKSwiftSample;
+			target = F4E7694328EB4CC700CDC7E4 /* CardManagementSDKSwiftSample */;
+			targetProxy = AEB939AF4ACAA8C7BF1BE691 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin PBXVariantGroup section */
 		F4DE3B33290926F900BF4727 /* Localizable.strings */ = {
 			isa = PBXVariantGroup;
@@ -311,6 +404,39 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		5873861D1AD9B7E5ACE2F768 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.networkinternational.CardManagementSDKSwiftSampleUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = CardManagementSDKSwiftSample;
+			};
+			name = Debug;
+		};
+		9E441A0B9272419EC463B270 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.networkinternational.CardManagementSDKSwiftSampleUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = CardManagementSDKSwiftSample;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		F4E7695628EB4CC800CDC7E4 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -491,22 +617,16 @@
 		};
 /* End XCBuildConfiguration section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		A11111111111111111111111 /* XCLocalSwiftPackageReference ".." */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ..;
-		};
-/* End XCLocalSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		A22222222222222222222222 /* NICardManagementSDK */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = A11111111111111111111111 /* XCLocalSwiftPackageReference ".." */;
-			productName = NICardManagementSDK;
-		};
-/* End XCSwiftPackageProductDependency section */
-
 /* Begin XCConfigurationList section */
+		3E4F866A7646DDC96A457826 /* Build configuration list for PBXNativeTarget "CardManagementSDKSwiftSampleUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9E441A0B9272419EC463B270 /* Release */,
+				5873861D1AD9B7E5ACE2F768 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		F4E7693F28EB4CC700CDC7E4 /* Build configuration list for PBXProject "CardManagementSDKSwiftSample" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -526,6 +646,21 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A11111111111111111111111 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A22222222222222222222222 /* NICardManagementSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A11111111111111111111111 /* XCLocalSwiftPackageReference ".." */;
+			productName = NICardManagementSDK;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F4E7693C28EB4CC700CDC7E4 /* Project object */;
 }

@@ -7,16 +7,16 @@
 		<key>cardIdentifier</key>
 		<dict>
 			<key>Id</key>
-			<string>52913582188097343008</string>
+			<string>00000000</string>
 			<key>type</key>
-			<string>EXID</string>
+			<string>cardGUID</string>
 		</dict>
 		<key>connection</key>
 		<dict>
 			<key>baseUrl</key>
-			<string>https://apitest.network.ae</string>
+			<string>https://example.invalid/sdk/v2</string>
 			<key>bankCode</key>
-			<string>EAND</string>
+			<string>FICODE</string>
 		</dict>
 		<key>credentials</key>
 		<dict>

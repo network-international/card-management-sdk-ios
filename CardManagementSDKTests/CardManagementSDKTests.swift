@@ -15,7 +15,7 @@ final class CardManagementSDKTests: XCTestCase {
             bankCode: "BANK",
             tokenFetchable: TokenFetcherFactory.makeSimpleWrapper(tokenValue: "test-token", expiresIn: 60)
         )
-        XCTAssertEqual(NICardManagementAPI.version, "0.1.0-dev")
+        XCTAssertEqual(NICardManagementAPI.version, "0.2.0")
         XCTAssertTrue(client is FormCoordinatorService)
         XCTAssertTrue(client is ViewPinService)
     }

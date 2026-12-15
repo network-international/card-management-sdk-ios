@@ -221,10 +221,8 @@ public final class NICardView: UIView {
 
 // MARK: - Private
 private extension NICardView {
-    /// SF Symbol introduced in iOS 14; falls back to `doc.on.doc` (iOS 13+) if unavailable.
     static var copyIcon: UIImage? {
         UIImage(systemName: "rectangle.portrait.on.rectangle.portrait")
-            ?? UIImage(systemName: "doc.on.doc")
     }
 
     enum Constants {

@@ -8,8 +8,10 @@
 import UIKit
 import NICardManagementSDK
 import Combine
+import os
 
 class CardViewController: UIViewController {
+    private static let performanceLog = OSLog(subsystem: "ae.network.nicardmanagementsdk.sample", category: "performance")
     private let viewModel: CardViewModel
     private var bag = Set<AnyCancellable>()
     private let stackView = UIStackView()
@@ -17,6 +19,7 @@ class CardViewController: UIViewController {
     private let cardViewHolder = UIView()
     
     private var sdk: NICardManagementAPI
+    private var cardDetailsSignpostID: OSSignpostID?
     
     private lazy var cardViewCallback: (NISuccessResponse?, NIErrorResponse?, @escaping () -> Void) -> Void = { [weak self] successResponse, errorResponse, callback  in
         print("Success Response \(successResponse?.message ?? "-"); \nError code: \(errorResponse?.errorCode ?? "-"), Error message: \(errorResponse?.errorMessage ?? "-")")
@@ -112,16 +115,41 @@ private extension CardViewController {
         stackView.addArrangedSubview(cardViewHolder)
         
         let cardViewCompletion: (NIErrorResponse?) -> Void = { [weak self] errorResp in
+            let httpStatus = CardDetailsPerformanceTiming.statusCode
+            CardDetailsPerformanceTiming.completeProcessing()
+            if ProcessInfo.processInfo.environment["NI_PERF_ENABLED"] == "1",
+               let errorResp {
+                os_log(
+                    "NICardManagement performance error-code=%{public}@ error-message=%{public}@",
+                    errorResp.errorCode,
+                    errorResp.errorMessage.safeForPerformanceLog
+                )
+            }
+            if let self, let signpostID = self.cardDetailsSignpostID {
+                os_signpost(.end, log: Self.performanceLog, name: "view-card-details", signpostID: signpostID)
+                self.cardDetailsSignpostID = nil
+            }
+
+            if let cardView = self?.cardViewHolder.subviews.last as? NICardView {
+                cardView.accessibilityValue = errorResp == nil
+                    ? "ready"
+                    : "error-\(errorResp?.errorCode ?? "unknown")-http-\(httpStatus)"
+            }
             self?.cardViewCallback(
                 errorResp == nil ? NISuccessResponse(message: "Card details retrieved with success!") : nil,
                 errorResp
             ){}
         }
         // show card
-        stackView.addArrangedSubview(makeButton(
+        let showCardDetailsButton = makeButton(
             title: "Show card details",
             action: UIAction { [weak self] _ in
                 guard let self = self else { return }
+                let signpostID = OSSignpostID(log: Self.performanceLog)
+                self.cardDetailsSignpostID = signpostID
+                os_signpost(.begin, log: Self.performanceLog, name: "view-card-details", signpostID: signpostID)
+                let prepareID = OSSignpostID(log: Self.performanceLog)
+                os_signpost(.begin, log: Self.performanceLog, name: "card-details.request.prepare", signpostID: prepareID)
                 // for presenting new CardViewController
                 // sdk.displayCardDetailsForm(viewController: self, completion: cardViewCallback)
                 
@@ -143,6 +171,8 @@ private extension CardViewController {
                         cardView.trailingAnchor.constraint(equalTo: self.cardViewHolder.trailingAnchor)
                     ])
                 }
+                os_signpost(.end, log: Self.performanceLog, name: "card-details.request.prepare", signpostID: prepareID)
+                CardDetailsPerformanceTiming.beginFlow()
                 cardView.configure(
                     cardAttributes: self.viewModel.cardAttributes,
                     buttonsColor: .niAlwaysWhite,
@@ -153,8 +183,14 @@ private extension CardViewController {
                 )
                 cardView.setBackgroundImage(image: self.viewModel.backgroundImage)
                 cardView.updatePositioning(self.viewModel.textPositioning)
+                cardView.accessibilityIdentifier = "performance.card-details.view"
+                cardView.accessibilityLabel = "View card details"
+                cardView.accessibilityValue = "loading"
+                cardView.isAccessibilityElement = true
             }
-        ))
+        )
+        showCardDetailsButton.accessibilityIdentifier = "performance.card-details.trigger"
+        stackView.addArrangedSubview(showCardDetailsButton)
         
         stackView.addArrangedSubview(makeHeader("PIN Management"))
         
@@ -311,9 +347,37 @@ private extension CardViewModel {
     var textPositioning: NICardDetailsTextPositioning? {
         settingsProvider.textPosition.sdkValue
     }
+
     var backgroundImage: UIImage? { settingsProvider.cardBackgroundImage }
     
     var cardAttributes: NICardAttributes {
-        NICardAttributes.niAlwaysWhite
+        .niAlwaysWhite
+    }
+}
+
+private extension String {
+    var safeForPerformanceLog: String {
+        let redacted = replacingOccurrences(
+            of: #"(?i)["']?authorization["']?\s*[:=]\s*(?:bearer\s+)?[^\s,;"]+"#,
+            with: "Authorization=REDACTED",
+            options: .regularExpression
+        )
+        .replacingOccurrences(
+            of: #"(?i)["']?(token|secret|password)["']?\s*[:=]\s*["'][^"']*["']"#,
+            with: "$1=REDACTED",
+            options: .regularExpression
+        )
+        .replacingOccurrences(
+            of: #"(?i)(authorization|token|secret|password)\s*[:=]\s*[^\s,;]+"#,
+            with: "$1=REDACTED",
+            options: .regularExpression
+        )
+        .replacingOccurrences(
+            of: #"https?://\S+"#,
+            with: "[REDACTED_URL]",
+            options: .regularExpression
+        )
+        .replacingOccurrences(of: #"\b\d{4,}\b"#, with: "REDACTED", options: .regularExpression)
+        return String(redacted.prefix(512))
     }
 }
