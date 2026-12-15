@@ -22,7 +22,7 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/network-international/card-management-sdk-core.git",
-            exact: "0.1.1"
+            exact: "0.2.0"
         ),
     ],
     targets: [

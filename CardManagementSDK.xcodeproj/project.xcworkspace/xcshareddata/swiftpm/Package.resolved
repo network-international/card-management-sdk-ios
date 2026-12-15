@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/network-international/card-management-sdk-core.git",
       "state" : {
-        "revision" : "9234508e402082a7f182ec2c1e17779bb07d7064",
-        "version" : "0.1.1"
+        "revision" : "130228ba526a5c4664cd3ca431effa92af241dbe",
+        "version" : "0.2.0"
       }
     }
   ],

@@ -10,7 +10,7 @@ The current supported features are:
 ## Requirements
 The Network International iOS Card Management SDK requires Xcode 15 and later and works with iOS version 15 and above.
 
-This repository is the public **UI** (forms, XIBs, presenters). Programmatic card operations live in **Core** (`NICardManagementSDKCore`) — see the [Core README](https://github.com/network-international/card-management-sdk-core) / Bitbucket source docs. This SDK and Core are distributed through Swift Package Manager; this UI package depends on public Core `0.1.1`.
+This repository is the public **UI** (forms, XIBs, presenters). Programmatic card operations live in **Core** (`NICardManagementSDKCore`) — see the [Core README](https://github.com/network-international/card-management-sdk-core) / Bitbucket source docs. This SDK and Core are distributed through Swift Package Manager; this UI package depends on public Core `0.2.0`.
 
 ## Installation
 ### Swift Package Manager
@@ -24,7 +24,7 @@ Starting with version 3.0.0, CocoaPods integration is no longer supported. Migra
 The SDK is also distributed as a binary XCFramework in GitHub Releases.
 
 1. Download `NICardManagementSDK-<version>.zip` from the release page.
-2. Download `NICardManagementSDKCore.xcframework.zip` for Core 0.1.1 from the [Core release](https://github.com/network-international/card-management-sdk-core/releases/tag/0.1.1). Verify its Swift package checksum is `8906cf095802e43cd966013df0f651d1e253b00b04ab1269d93f978488c9585a` with `swift package compute-checksum`.
+2. Download `NICardManagementSDKCore.xcframework.zip` for Core 0.2.0 from the [Core release](https://github.com/network-international/card-management-sdk-core/releases/tag/0.2.0). Verify its Swift package checksum is `80fb435b36869d892371e6f158308a30139ffbcf3ebc13cf487dd4545978028a` with `swift package compute-checksum`.
 3. Unzip both archives.
 4. In Xcode, add both `NICardManagementSDK.xcframework` and `NICardManagementSDKCore.xcframework` to your app target's "Frameworks, Libraries, and Embedded Content" section.
 5. Set both framework embedding options to `Embed & Sign`.

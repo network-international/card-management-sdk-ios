@@ -151,13 +151,11 @@ private extension SettingsViewController {
 
 private extension SettingsViewController {
     func cellRegistrationHandler(cell: UICollectionViewListCell, indexPath: IndexPath, item: Item) {
-        if #available(iOS 16.0, *) {
-            var backgroundConfiguration = cell.defaultBackgroundConfiguration()
-            backgroundConfiguration.backgroundColorTransformer = UIConfigurationColorTransformer { _ in
-                    .secondarySystemGroupedBackground // disable selection style
-            }
-            cell.backgroundConfiguration = backgroundConfiguration
+        var backgroundConfiguration = cell.defaultBackgroundConfiguration()
+        backgroundConfiguration.backgroundColorTransformer = UIConfigurationColorTransformer { _ in
+                .secondarySystemGroupedBackground // disable selection style
         }
+        cell.backgroundConfiguration = backgroundConfiguration
         switch item {
         case let .row(itemValue) where ItemName.credentialsType.rawValue == itemValue.name.rawValue:
             var config = cell.segmentedConfiguration()

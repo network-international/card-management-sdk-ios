@@ -12,21 +12,29 @@ import UIKit
 class NISDKBundleLocator {}
 
 extension Bundle {
-    private static let sdkResourceBundleName = "NICardManagementSDKResources"
+    private static let sdkResourceBundleNames = [
+        "NICardManagementSDK_NICardManagementSDK",
+        "NICardManagementSDKResources",
+    ]
 
     static var sdkBundle: Bundle {
         let frameworkBundle = Bundle(for: NISDKBundleLocator.self)
-        let candidateBundles: [Bundle] = [
+        var candidateBundles: [Bundle] = [
             frameworkBundle,
             Bundle.main
         ]
+        #if SWIFT_PACKAGE
+        candidateBundles.insert(Bundle.module, at: 0)
+        #endif
 
         for candidate in candidateBundles {
-            if let bundleURL = candidate.url(
-                forResource: sdkResourceBundleName,
-                withExtension: "bundle"
-            ), let bundle = Bundle(url: bundleURL) {
-                return bundle
+            for resourceBundleName in sdkResourceBundleNames {
+                if let bundleURL = candidate.url(
+                    forResource: resourceBundleName,
+                    withExtension: "bundle"
+                ), let bundle = Bundle(url: bundleURL) {
+                    return bundle
+                }
             }
         }
 
@@ -53,15 +61,22 @@ extension Bundle {
         let frameworkBundle = Bundle(for: NISDKBundleLocator.self)
         var candidateBundles: [Bundle] = [frameworkBundle]
 
-        if let resourceBundleURL = frameworkBundle.url(
-            forResource: sdkResourceBundleName,
-            withExtension: "bundle"
-        ), let resourceBundle = Bundle(url: resourceBundleURL) {
-            candidateBundles.insert(resourceBundle, at: 1)
+        for resourceBundleName in sdkResourceBundleNames {
+            for candidate in [frameworkBundle, Bundle.main] {
+                if let resourceBundleURL = candidate.url(
+                    forResource: resourceBundleName,
+                    withExtension: "bundle"
+                ), let resourceBundle = Bundle(url: resourceBundleURL) {
+                    candidateBundles.insert(resourceBundle, at: 1)
+                }
+            }
         }
+        #if SWIFT_PACKAGE
+        candidateBundles.insert(Bundle.module, at: 0)
+        #endif
 
-        if let mainBundle = Bundle.main as Bundle? {
-            candidateBundles.append(mainBundle)
+        if Bundle.main !== frameworkBundle {
+            candidateBundles.append(Bundle.main)
         }
 
         for bundle in candidateBundles {

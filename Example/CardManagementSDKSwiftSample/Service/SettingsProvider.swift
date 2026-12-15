@@ -55,13 +55,12 @@ class SettingsProvider {
 
 private extension SettingsProvider {
     static func readSettings() -> SettingsModel {
+        if ProcessInfo.processInfo.environment["NI_PERF_ENABLED"] == "1" {
+            return readPerformanceSettings()
+        }
+
         let plistData: (_ path: String) -> Data? = { path in
-            let url: URL
-            if #available(iOS 16.0, *) {
-                url = URL(filePath: path)
-            } else {
-                url = URL(fileURLWithPath: path)
-            }
+            let url = URL(filePath: path)
             return try? Data(contentsOf: url)
         }
         
@@ -74,6 +73,50 @@ private extension SettingsProvider {
         else { return .zero }
         
         return settings
+    }
+
+    static func readPerformanceSettings() -> SettingsModel {
+        let environment = ProcessInfo.processInfo.environment
+        guard
+            let encoded = environment["NI_PERF_CONFIG_BASE64"],
+            let data = Data(base64Encoded: encoded),
+            let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
+        else {
+            fatalError("Performance configuration is missing or invalid")
+        }
+
+        func required(_ key: String) -> String {
+            guard
+                let value = (object[key] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines),
+                !value.isEmpty
+            else {
+                fatalError("Performance configuration is missing '\(key)'")
+            }
+            return value
+        }
+
+        let credentials: SettingsModel.Credentials
+        if let token = (object["token"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines), !token.isEmpty {
+            credentials = .staticToken(token)
+        } else {
+            credentials = .demoTokenFetcher(
+                .init(
+                    tokenUrl: required("tokenUrl"),
+                    clientId: required("clientId"),
+                    clientSecret: required("clientSecret")
+                )
+            )
+        }
+
+        return SettingsModel(
+            connection: .init(baseUrl: required("rootUrl"), bankCode: required("bankCode")),
+            cardIdentifier: .init(
+                Id: required("cardIdentifierId"),
+                type: required("cardIdentifierType")
+            ),
+            pinType: .initial,
+            credentials: credentials
+        )
     }
 }
 

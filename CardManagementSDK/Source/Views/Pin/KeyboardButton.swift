@@ -22,8 +22,6 @@ class KeyboardButton: UIButton {
     }
     
     private var color: UIColor {
-        UIColor.init { (trait) -> UIColor in
-            return trait.userInterfaceStyle == .dark ? (UIColor.darkerGrayDark ?? .label) : (UIColor.darkerGrayLight ?? .label)
-        }
+        UIColor.darkerGray
     }    
 }
