@@ -14,8 +14,11 @@ protocol PinViewProtocol: AnyObject {
 
 class PinView: UIView {
     
-    static var fromBundle: PinView? {
-        Bundle.nibBundle(named: "PinView").loadNibNamed("PinView", owner: self, options: nil)?.first as? PinView
+    static var fromBundle: PinView {
+        guard let view = Bundle.sdkResources.loadNibNamed("PinView", owner: nil, options: nil)?.first as? PinView else {
+            preconditionFailure("SDK nib 'PinView' does not contain a PinView")
+        }
+        return view
     }
     
     @IBOutlet private weak var dot1: DotView!

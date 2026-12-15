@@ -19,7 +19,7 @@ class VerifyPinViewController: UIViewController {
     // MARK: - Init
     init(viewModel: VerifyPinViewModel) {
         self.viewModel = viewModel
-        super.init(nibName: "VerifyPinViewController", bundle: Bundle.nibBundle(named: "VerifyPinViewController"))
+        super.init(nibName: "VerifyPinViewController", bundle: Bundle.sdkResources)
     }
     
     required init?(coder: NSCoder) {
@@ -33,8 +33,8 @@ class VerifyPinViewController: UIViewController {
         activityIndicator.style = .large
         title = viewModel.config.titleText
         
-        pinView = PinView.fromBundle
-        guard let pinView = pinView else { return }
+        let pinView = PinView.fromBundle
+        self.pinView = pinView
         pinView.viewmodel = PinViewViewModel(dotsCount: viewModel.dotsCount,
                                              descriptionText: viewModel.config.descriptionAttributedText,
                                              fixedLength: viewModel.fixedLength)

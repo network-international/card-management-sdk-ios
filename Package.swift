@@ -1,12 +1,7 @@
 // swift-tools-version: 5.9
 import PackageDescription
-import Foundation
 
 let corePackageIdentity = "card-management-sdk-core"
-
-let xibs = (try? FileManager.default.subpathsOfDirectory(atPath: "CardManagementSDK"))?
-    .filter { $0.hasSuffix(".xib") }
-    .map { Resource.process($0) } ?? []
 
 let package = Package(
     name: "NICardManagementSDK",
@@ -38,7 +33,18 @@ let package = Package(
             ],
             resources: [
                 .process("Source/Utils/Assets.xcassets"),
-            ] + xibs
+                .process("Source/Views/CardDetails/CardDetailsViewController.xib"),
+                .process("Source/Views/ChangePin/ChangePinViewController.xib"),
+                .process("Source/Views/Pin/PinView.xib"),
+                .process("Source/Views/Pin/SetPinViewController.xib"),
+                .process("Source/Views/VerifyPin/VerifyPinViewController.xib"),
+                .process("Source/Views/ViewPin/NIViewPinView.xib"),
+            ]
+        ),
+        .testTarget(
+            name: "CardManagementSDKTests",
+            dependencies: ["NICardManagementSDK"],
+            path: "CardManagementSDKTests"
         ),
     ]
 )

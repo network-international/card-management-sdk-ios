@@ -32,7 +32,7 @@ class CardDetailsViewController: UIViewController {
         self.callback = callback
         self.cardBackground = cardBackground
         self.cardPositioning = cardPositioning
-        super.init(nibName: "CardDetailsViewController", bundle: Bundle.nibBundle(named: "CardDetailsViewController"))
+        super.init(nibName: "CardDetailsViewController", bundle: Bundle.sdkResources)
         self.title = title
     }
     

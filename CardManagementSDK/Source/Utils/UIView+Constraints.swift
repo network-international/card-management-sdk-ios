@@ -23,10 +23,10 @@ extension UIView {
 extension UIView {
     
     @discardableResult
-    func fromNib<T : UIView>() -> T? {
-        guard let contentView = Bundle.nibBundle(named: String(describing: type(of: self))).loadNibNamed(String(describing: type(of: self)), owner: self, options: nil)?.first as? T else {
-            /// xib not loaded, or its top view is of the wrong type
-            return nil
+    func fromNib<T : UIView>() -> T {
+        let name = String(describing: type(of: self))
+        guard let contentView = Bundle.sdkResources.loadNibNamed(name, owner: self, options: nil)?.first as? T else {
+            preconditionFailure("SDK nib '\(name)' does not contain a \(T.self)")
         }
         self.addSubview(contentView)
         contentView.translatesAutoresizingMaskIntoConstraints = false

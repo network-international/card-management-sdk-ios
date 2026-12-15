@@ -9,7 +9,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="NIViewPinView" customModule="NICardManagementSDK" customModuleProvider="target">
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="NIViewPinView" customModule="NICardManagementSDK">
             <connections>
                 <outlet property="activityIndicator" destination="41q-PP-YTL" id="QN6-vd-q1i"/>
                 <outlet property="borderView" destination="TpM-Wa-bp7" id="kz7-9s-Q2x"/>
