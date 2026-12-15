@@ -15,8 +15,11 @@ protocol NibLoadable: AnyObject {
 extension NibLoadable where Self: UIView {
     
     static func instantiateFromNib<T: UIView>() -> T {
-        let bundle = Bundle.nibBundle(named: String(describing: self))
-        return bundle.loadNibNamed(String(describing: self), owner: nil, options: nil)?[0] as! T
+        let name = String(describing: self)
+        guard let view = Bundle.sdkResources.loadNibNamed(name, owner: nil, options: nil)?.first as? T else {
+            preconditionFailure("SDK nib '\(name)' does not contain a \(T.self)")
+        }
+        return view
     }
     
 }

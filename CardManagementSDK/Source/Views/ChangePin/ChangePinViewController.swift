@@ -22,7 +22,7 @@ class ChangePinViewController: UIViewController {
     // MARK: - Init
     init(viewModel: ChangePinViewModel) {
         self.viewModel = viewModel
-        super.init(nibName: "ChangePinViewController", bundle: Bundle.nibBundle(named: "ChangePinViewController"))
+        super.init(nibName: "ChangePinViewController", bundle: Bundle.sdkResources)
     }
     
     required init?(coder: NSCoder) {
@@ -36,8 +36,8 @@ class ChangePinViewController: UIViewController {
         view.backgroundColor = viewModel.config.backgroundColor
         activityIndicator.style = .large
         
-        pinView = PinView.fromBundle
-        guard let pinView = pinView else { return }
+        let pinView = PinView.fromBundle
+        self.pinView = pinView
         pinView.viewmodel = PinViewViewModel(dotsCount: viewModel.dotsCount,
                                              descriptionText: viewModel.config.enterCurrentPinText,
                                              fixedLength: viewModel.fixedLength)

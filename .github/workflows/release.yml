@@ -26,6 +26,18 @@ jobs:
           chmod +x ./scripts/build-xcframework.sh
           ./scripts/build-xcframework.sh
 
+      - name: Test built XCFramework
+        run: |
+          ln -s "$GITHUB_WORKSPACE/release/NICardManagementSDK.xcframework" tests/BinarySmoke/NICardManagementSDK.xcframework
+          device=$(xcrun simctl list devices available --json | ruby -rjson -e '
+            devices = JSON.parse(STDIN.read).fetch("devices")
+            iphone = devices.select { |runtime, _| runtime.start_with?("com.apple.CoreSimulator.SimRuntime.iOS-") }
+                            .values.flatten.find { |item| item["isAvailable"] && item["name"].start_with?("iPhone") }
+            abort "No available iPhone simulator" unless iphone
+            puts iphone.fetch("udid")
+          ')
+          xcodebuild test -workspace tests/BinarySmoke/BinarySmoke.xcworkspace -scheme BinarySmokeTests -destination "platform=iOS Simulator,id=$device" -parallel-testing-enabled NO ARCHS=arm64
+
       - name: Upload XCFramework release asset
         if: ${{ !contains(github.event.release.assets.*.name, format('NICardManagementSDK-{0}.zip', github.event.release.tag_name)) }}
         uses: actions/upload-release-asset@v1

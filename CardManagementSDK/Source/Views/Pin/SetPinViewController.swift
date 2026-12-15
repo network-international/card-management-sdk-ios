@@ -30,7 +30,7 @@ class SetPinViewController: UIViewController {
     // MARK: - Init
     init(viewModel: SetPinViewModel) {
         self.viewModel = viewModel
-        super.init(nibName: "SetPinViewController", bundle: Bundle.nibBundle(named: "SetPinViewController"))
+        super.init(nibName: "SetPinViewController", bundle: Bundle.sdkResources)
     }
     
     required init?(coder: NSCoder) {
@@ -44,8 +44,8 @@ class SetPinViewController: UIViewController {
         activityIndicator.style = .large
         title = viewModel.config.titleText
         
-        pinView = PinView.fromBundle
-        guard let pinView = pinView else { return }
+        let pinView = PinView.fromBundle
+        self.pinView = pinView
         pinView.viewmodel = PinViewViewModel(dotsCount: viewModel.dotsCount,
                                              descriptionText: viewModel.config.enterPinText,
                                              fixedLength: viewModel.fixedLength)

@@ -46,6 +46,30 @@ If you need to build the binary locally, use the included script:
 
 See `scripts/release-workflow.md` for the GitHub release workflow and version tagging process.
 
+SDK resources are packaged in the Swift package's resource bundle or, for the
+manual distribution, inside `NICardManagementSDK.framework`. When adding an SDK
+XIB, include it in both `Package.swift` and the framework target's resources.
+Set the module of custom classes in SDK XIBs explicitly to
+`NICardManagementSDK`, rather than using the current target.
+
+Maintainers can run resource tests for both build configurations on an iOS
+simulator:
+
+```sh
+xcodebuild test -project CardManagementSDK.xcodeproj -scheme NICardManagementSDK -destination 'platform=iOS Simulator,name=iPhone 17' -parallel-testing-enabled NO
+xcodebuild test -workspace .github/PackageTests.xcworkspace -scheme CardManagementSDKTests -destination 'platform=iOS Simulator,name=iPhone 17' -parallel-testing-enabled NO
+```
+
+Choose an available simulator if the named device is not installed.
+
+After building the XCFramework, test the packaged binary separately:
+
+```sh
+ln -s "$PWD/release/NICardManagementSDK.xcframework" tests/BinarySmoke/NICardManagementSDK.xcframework
+xcodebuild test -workspace tests/BinarySmoke/BinarySmoke.xcworkspace -scheme BinarySmokeTests -destination 'platform=iOS Simulator,name=iPhone 17' -parallel-testing-enabled NO
+rm tests/BinarySmoke/NICardManagementSDK.xcframework
+```
+
 ## Integration
 
 #### Basics

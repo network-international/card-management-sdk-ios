@@ -35,3 +35,4 @@ jobs:
           if [ $scheme = default ]; then scheme=$(cat default); fi
           xcodebuild build-for-testing -scheme "$scheme" -project CardManagementSDK.xcodeproj -destination "platform=$platform,id=$device" ARCHS=arm64
           xcodebuild test-without-building -scheme "$scheme" -project CardManagementSDK.xcodeproj -destination "platform=$platform,id=$device" -parallel-testing-enabled NO ARCHS=arm64
+          xcodebuild test -workspace .github/PackageTests.xcworkspace -scheme CardManagementSDKTests -destination "platform=$platform,id=$device" -parallel-testing-enabled NO ARCHS=arm64
