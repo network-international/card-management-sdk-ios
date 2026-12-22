@@ -7,7 +7,22 @@ ARCHIVE_DIR="${ARCHIVE_DIR:-$REPO_ROOT/archives}"
 PROJECT="${PROJECT:-$REPO_ROOT/CardManagementSDK.xcodeproj}"
 SCHEME="${SCHEME:-NICardManagementSDK}"
 FRAMEWORK_NAME="NICardManagementSDK.framework"
-VERSION="${VERSION:-$(git describe --tags --abbrev=0 2>/dev/null || echo "")}"
+VERSION="${VERSION:-}"
+
+if [ -z "$VERSION" ]; then
+  PROJECT_VERSIONS="$(
+    sed -n 's/^[[:space:]]*MARKETING_VERSION = \([^;]*\);/\1/p' "$PROJECT/project.pbxproj" \
+      | sed 's/"//g' \
+      | sort -u
+  )"
+  if [ "$(printf '%s\n' "$PROJECT_VERSIONS" | sed '/^$/d' | wc -l | tr -d ' ')" -eq 1 ]; then
+    VERSION="$(printf '%s\n' "$PROJECT_VERSIONS" | sed '/^$/d')"
+  fi
+fi
+
+if [ -z "$VERSION" ]; then
+  VERSION="$(git describe --tags --abbrev=0 2>/dev/null || echo "")"
+fi
 
 if [ -z "$VERSION" ]; then
   echo "Error: VERSION is not set or could not be determined from git tags." >&2
@@ -44,6 +59,17 @@ if [ -z "$IOS_DSYM_PATH" ] || [ -z "$SIM_DSYM_PATH" ]; then
   echo "Error: dSYM bundle not found in archive output." >&2
   exit 1
 fi
+
+for FRAMEWORK in \
+  "$ARCHIVE_DIR/iOS.xcarchive/Products/Library/Frameworks/$FRAMEWORK_NAME" \
+  "$ARCHIVE_DIR/Simulator.xcarchive/Products/Library/Frameworks/$FRAMEWORK_NAME"
+do
+  BUILT_VERSION="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$FRAMEWORK/Info.plist")"
+  if [ "$BUILT_VERSION" != "$VERSION" ]; then
+    echo "Error: $FRAMEWORK version is $BUILT_VERSION, expected $VERSION." >&2
+    exit 1
+  fi
+done
 
 xcodebuild -create-xcframework \
   -framework "$ARCHIVE_DIR/iOS.xcarchive/Products/Library/Frameworks/$FRAMEWORK_NAME" \
