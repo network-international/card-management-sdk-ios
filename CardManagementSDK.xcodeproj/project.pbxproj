@@ -28,6 +28,7 @@
 		2ACE7F7228F8388800A8B01D /* PinView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ACE7F7128F8388800A8B01D /* PinView.swift */; };
 		2AD494F02906A6F000E25695 /* ChangePinViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AD494EE2906A6F000E25695 /* ChangePinViewController.swift */; };
 		2AD494F12906A6F000E25695 /* ChangePinViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2AD494EF2906A6F000E25695 /* ChangePinViewController.xib */; };
+		66F2F351E533878680CEE68B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = CE9B52BF72347C960E87E828 /* PrivacyInfo.xcprivacy */; };
 		2AD494F32906A93500E25695 /* ChangePinViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AD494F22906A93500E25695 /* ChangePinViewModel.swift */; };
 		BA98DEFE2BBEDB3300A0C434 /* UIElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA98DEFD2BBEDB3300A0C434 /* UIElement.swift */; };
 		F447E4772901923F005A5F46 /* UIViewController+Alerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = F447E4762901923F005A5F46 /* UIViewController+Alerts.swift */; };
@@ -82,6 +83,7 @@
 		2AD494EF2906A6F000E25695 /* ChangePinViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ChangePinViewController.xib; sourceTree = "<group>"; };
 		2AD494F22906A93500E25695 /* ChangePinViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangePinViewModel.swift; sourceTree = "<group>"; };
 		BA98DEFD2BBEDB3300A0C434 /* UIElement.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UIElement.swift; sourceTree = "<group>"; };
+		CE9B52BF72347C960E87E828 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F447E4762901923F005A5F46 /* UIViewController+Alerts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+Alerts.swift"; sourceTree = "<group>"; };
 		F447E47829019CF2005A5F46 /* NIPinFormType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NIPinFormType.swift; sourceTree = "<group>"; };
 		F48CFC1F292F8DB8000DEF69 /* NICardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NICardView.swift; sourceTree = "<group>"; };
@@ -221,6 +223,7 @@
 				F4E7698028EC4B4900CDC7E4 /* Source */,
 				F4E7696828EBF9E800CDC7E4 /* CardManagementSDK.h */,
 				F4E7696928EBF9E800CDC7E4 /* CardManagementSDK.docc */,
+				CE9B52BF72347C960E87E828 /* PrivacyInfo.xcprivacy */,
 			);
 			path = CardManagementSDK;
 			sourceTree = "<group>";
@@ -433,6 +436,7 @@
 				2A82D06E28F584D700F57DC6 /* SetPinViewController.xib in Resources */,
 				2A17CB5029DC28D700AD04EC /* VerifyPinViewController.xib in Resources */,
 				2AAA25AA2A8E23710068466D /* NIViewPinView.xib in Resources */,
+				66F2F351E533878680CEE68B /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -647,7 +651,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.1.1;
+				MARKETING_VERSION = 3.1.2;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++20";
 				PRODUCT_BUNDLE_IDENTIFIER = com.networkinternational.CardManagementSDK;
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
@@ -681,7 +685,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.1.1;
+				MARKETING_VERSION = 3.1.2;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++20";
 				PRODUCT_BUNDLE_IDENTIFIER = com.networkinternational.CardManagementSDK;
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
@@ -701,7 +705,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 3.1.1;
+				MARKETING_VERSION = 3.1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.networkinternational.CardManagementSDKTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -719,7 +723,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 3.1.1;
+				MARKETING_VERSION = 3.1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.networkinternational.CardManagementSDKTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -767,7 +771,7 @@
 			repositoryURL = "https://github.com/network-international/card-management-sdk-core.git";
 			requirement = {
 				kind = exactVersion;
-				version = 0.2.0;
+				version = 0.2.3;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

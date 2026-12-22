@@ -17,7 +17,7 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/network-international/card-management-sdk-core.git",
-            exact: "0.2.0"
+            exact: "0.2.3"
         ),
     ],
     targets: [
@@ -32,6 +32,7 @@ let package = Package(
                 "CardManagementSDK.docc",
             ],
             resources: [
+                .process("PrivacyInfo.xcprivacy"),
                 .process("Source/Utils/Assets.xcassets"),
                 .process("Source/Views/CardDetails/CardDetailsViewController.xib"),
                 .process("Source/Views/ChangePin/ChangePinViewController.xib"),

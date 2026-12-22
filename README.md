@@ -10,7 +10,7 @@ The current supported features are:
 ## Requirements
 The Network International iOS Card Management SDK requires Xcode 15 and later and works with iOS version 15 and above.
 
-This repository is the public **UI** (forms, XIBs, presenters). Programmatic card operations live in **Core** (`NICardManagementSDKCore`) — see the [Core README](https://github.com/network-international/card-management-sdk-core) / Bitbucket source docs. This SDK and Core are distributed through Swift Package Manager; this UI package depends on public Core `0.2.0`.
+This repository is the public **UI** (forms, XIBs, presenters). Programmatic card operations live in **Core** (`NICardManagementSDKCore`) — see the [Core README](https://github.com/network-international/card-management-sdk-core) / Bitbucket source docs. This SDK and Core are distributed through Swift Package Manager; this UI package depends on public Core `0.2.3`.
 
 ## Installation
 ### Swift Package Manager
@@ -24,7 +24,7 @@ Starting with version 3.0.0, CocoaPods integration is no longer supported. Migra
 The SDK is also distributed as a binary XCFramework in GitHub Releases.
 
 1. Download `NICardManagementSDK-<version>.zip` from the release page.
-2. Download `NICardManagementSDKCore.xcframework.zip` for Core 0.2.0 from the [Core release](https://github.com/network-international/card-management-sdk-core/releases/tag/0.2.0). Verify its Swift package checksum is `80fb435b36869d892371e6f158308a30139ffbcf3ebc13cf487dd4545978028a` with `swift package compute-checksum`.
+2. Download `NICardManagementSDKCore.xcframework.zip` for Core 0.2.3 from the [Core release](https://github.com/network-international/card-management-sdk-core/releases/tag/0.2.3). Verify its Swift package checksum is `c7887d8298bb4bbb52e7a0297094c20358970f083c5699aaafcf9ef03a762f2e` with `swift package compute-checksum`.
 3. Unzip both archives.
 4. In Xcode, add both `NICardManagementSDK.xcframework` and `NICardManagementSDKCore.xcframework` to your app target's "Frameworks, Libraries, and Embedded Content" section.
 5. Set both framework embedding options to `Embed & Sign`.
@@ -37,6 +37,51 @@ import NICardManagementSDK
 ```
 
 The prebuilt framework is compatible with iOS 15 and later.
+
+### iOS App Store upload workaround
+
+Native iOS UI releases that use affected Core versions embed
+`NICardManagementSDKCore.framework` without
+`CFBundleShortVersionString`. This can be rejected by App Store Connect. For
+SPM and manual XCFramework integrations, add a Run Script phase after
+`Embed Frameworks` and before signing:
+
+```sh
+set -e
+CORE_PLIST="${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/NICardManagementSDKCore.framework/Info.plist"
+CORE_VERSION="0.2.0"
+
+if [ ! -f "$CORE_PLIST" ]; then
+  echo "warning: NICardManagementSDKCore.framework not found"
+  exit 0
+fi
+
+/usr/libexec/PlistBuddy -c "Delete :CFBundleShortVersionString" "$CORE_PLIST" 2>/dev/null || true
+/usr/libexec/PlistBuddy -c "Add :CFBundleShortVersionString string $CORE_VERSION" "$CORE_PLIST"
+```
+
+Use the Core version resolved by your dependency graph. Run a clean archive
+after adding the phase. Affected Core binaries use `ProcessInfo.systemUptime`,
+so the host app must temporarily add `NSPrivacyAccessedAPICategorySystemBootTime`
+with reason `35F9.1` to its existing privacy manifest:
+
+```xml
+<key>NSPrivacyAccessedAPITypes</key>
+<array>
+  <dict>
+    <key>NSPrivacyAccessedAPIType</key>
+    <string>NSPrivacyAccessedAPICategorySystemBootTime</string>
+    <key>NSPrivacyAccessedAPITypeReasons</key>
+    <array>
+      <string>35F9.1</string>
+    </array>
+  </dict>
+</array>
+```
+
+Merge this dictionary with existing privacy entries. The permanent Core fix
+uses `DispatchTime` and no longer requires this declaration. Do not edit the SPM
+cache directly; verify the SDK privacy manifest is included in the final app.
 
 If you need to build the binary locally, use the included script:
 

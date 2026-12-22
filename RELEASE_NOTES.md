@@ -1,3 +1,13 @@
+# iOS Card Management SDK 3.1.2
+
+## Fixed
+
+- Upgrade Core to `0.2.3`, adding `CFBundleShortVersionString` and privacy metadata to the iOS XCFramework.
+- Ship `PrivacyInfo.xcprivacy` with the iOS UI framework and source package.
+- Document the App Store workaround for affected older Core frameworks.
+
+Swift Package Manager consumers should upgrade to `3.1.2`.
+
 # iOS Card Management SDK 3.1.1
 
 This release uses NICardManagementSDKCore `0.2.0`.
