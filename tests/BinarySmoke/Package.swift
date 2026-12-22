@@ -5,7 +5,7 @@ let package = Package(
     name: "BinarySmoke",
     platforms: [.iOS(.v15)],
     dependencies: [
-        .package(url: "https://github.com/network-international/card-management-sdk-core.git", exact: "0.2.0"),
+        .package(url: "https://github.com/network-international/card-management-sdk-core.git", exact: "0.2.3"),
     ],
     targets: [
         .binaryTarget(name: "NICardManagementSDK", path: "NICardManagementSDK.xcframework"),

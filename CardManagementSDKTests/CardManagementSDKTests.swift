@@ -103,7 +103,7 @@ final class CardManagementSDKTests: XCTestCase {
 
     func testCoreFacadeIsReexported() {
         let client = makeClient()
-        XCTAssertEqual(NICardManagementAPI.version, "0.2.0")
+        XCTAssertEqual(NICardManagementAPI.version, "0.2.3")
         XCTAssertTrue(client is FormCoordinatorService)
         XCTAssertTrue(client is ViewPinService)
     }
